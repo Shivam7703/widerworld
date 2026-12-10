@@ -3,6 +3,12 @@ const nextConfig = {
   trailingSlash: true,
   async redirects() {
     return [
+        {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'widerworld.in' }],
+        destination: 'https://www.widerworld.in/:path*',
+        permanent: true,
+      },
       {
         source: '/alberta-immigrant-nominee-program/',
         destination: '/visa/alberta-pnp/',
