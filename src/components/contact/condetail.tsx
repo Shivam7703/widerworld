@@ -30,7 +30,7 @@ function ConDetail({ data }: ConDetailProps) {
         <div className="order-2 md:order-1 md:w-[45%] w-full relative min-h-[350px] sm:min-h-[420px] md:min-h-[500px] lg:min-h-[560px]">
           <Image
             src={contat}
-            alt="Contact Illustration"
+            alt="Best immigration consultants"
             fill
             className="object-contain object-center"
           />
