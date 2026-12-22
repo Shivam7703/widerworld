@@ -44,7 +44,7 @@ export default function VisaSlider() {
         {/* Background image — darkened */}
         <Image
           src={planebg}
-          alt="background"
+          alt="Widerworld Immigration"
           fill
           className="object-cover object-right-bottom opacity-30"
         />

@@ -13,7 +13,7 @@ export default function WhychooseSection() {
     <section className="w-full relative overflow-hidden bg-white">
       <Image
         src={shape1}
-        alt="img"
+        alt="Widerworld Immigration"
         className="absolute opacity-60 top-12 max-w-[400px] scale-x-[-1] left-1 object-contain z-0"
       />
       {/* Background pattern */}

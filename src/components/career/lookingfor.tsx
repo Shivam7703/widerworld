@@ -255,7 +255,7 @@ export default function WhoWeAreLooking() {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
               <Image
                 src={touristvisa}
-                alt="Happy diverse team working together"
+                alt="Widerworld Immigration"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"

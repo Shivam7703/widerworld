@@ -95,7 +95,7 @@ export default function WorkProcessSlider() {
             </p>
 
             <Buttonmain href="/contact-us/" text1="Know More" text2="Contact Now" />
-            <Image src={step} alt="img" className="md:h-64 h-44 object-contain" />
+            <Image src={step} alt="Widerworld Immigration" className="md:h-64 h-44 object-contain" />
           </div>
 
           {/* RIGHT — sticky cards stacked */}

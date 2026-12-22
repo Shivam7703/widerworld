@@ -42,7 +42,7 @@ export default function Studyabrod() {
 
 {/* Card Back — box1 */}
 <div className="absolute w-[96%] md:w-[92%] h-[96%] md:h-[92%] left-[3%] md:left-[8%] top-[4%] md:top-[7%] z-[1] rounded-2xl duration-300 ease-in-out hover:rotate-[2deg] overflow-hidden border-[3px] border-white shadow-xl">
-  <Image src={imgs[1]} alt="img" fill className="object-cover object-center" />
+  <Image src={imgs[1]} alt="Widerworld Immigration" fill className="object-cover object-center" />
 </div>
 
           {/* Card Front — box1, straight, red border */}

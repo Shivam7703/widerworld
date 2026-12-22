@@ -58,7 +58,7 @@ function CountDown() {
     <section ref={ref} className="relative w-full bg-white py-6 p-3 md:px-12">
  <Image
               src={shape1}
-              alt="img"
+              alt="Widerworld Immigration"
               className="absolute bottom-0 max-w-[500px] scale-x-100 right-2 object-contain opacity-50 z-0"
             />
       <div className="max-w-screen-xl mx-auto shadow-lg shadow-black/40 rounded-2xl overflow-hidden">
