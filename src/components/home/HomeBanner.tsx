@@ -43,7 +43,6 @@ export default function HomeBanner() {
       </Swiper>
 
 
-
       {/* ── Navigation arrows ── */}
       <button
         className={`${uniqueId}-next absolute z-20 right-5 top-1/2 -translate-y-1/2

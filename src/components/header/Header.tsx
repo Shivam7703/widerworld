@@ -59,9 +59,8 @@ const Header = ({ header }: any) => {
       <div className="h-20 md:h-36 bg-white" />
 
       <header
-        className={`fixed top-0 shadow-lg left-0 w-full z-50 transition-all duration-300 ${
-          isVisible ? "translate-y-0" : "-translate-y-full"
-        } ${isAtTop ? " top-0" : "md:-top-12 -top-1"}`}
+        className={`fixed top-0 shadow-lg left-0 w-full z-50 transition-all duration-300 ${isVisible ? "translate-y-0" : "-translate-y-full"
+          } ${isAtTop ? " top-0" : "md:-top-12 -top-1"}`}
       >
         {/* ================= DESKTOP HEADER ================= */}
         <div className="max-md:hidden w-full">
@@ -174,7 +173,7 @@ const Header = ({ header }: any) => {
             >
               <Image
                 src={logo3}
-                alt="Globesway Immigration"
+                alt="Widerworld Immigration"
                 className="w-[85%] mx-auto object-contain hover:scale-105 transition"
               />
             </Link>
@@ -213,7 +212,7 @@ const Header = ({ header }: any) => {
           <Link href={header?.href || "/"}>
             <Image
               src={logo3}
-              alt="Globesway Immigration"
+              alt="Widerworld Immigration"
               className="h-12 w-auto object-contain"
             />
           </Link>
@@ -233,9 +232,8 @@ const Header = ({ header }: any) => {
 
         {/* MOBILE MENU (FIXED COVER OVERLAY) */}
         <div
-          className={`fixed top-20 inset-0 h-screen w-full pb-12 overflow-y-auto !z-[100] md:hidden bg-white transition-all duration-300 pt-6 ${
-            isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-          }`}
+          className={`fixed top-20 inset-0 h-screen w-full pb-12 overflow-y-auto !z-[100] md:hidden bg-white transition-all duration-300 pt-6 ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+            }`}
         >
           <MenuMobile
             onTop={isAtTop}
