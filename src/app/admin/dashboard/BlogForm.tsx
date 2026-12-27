@@ -163,7 +163,7 @@ export default function BlogForm({ initial, onClose, onSaved }: Props) {
       >
         <div className="mb-5 flex items-center justify-between">
           <h2 className="text-xl font-bold text-gray-900">
-            {isEdit ? `Blog Edit karo (ID: ${initial!.ID})` : "new blog"}
+            {isEdit ? `Edit Blog (ID: ${initial!.ID})` : "new blog"}
           </h2>
           <button
             type="button"
