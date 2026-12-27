@@ -8,7 +8,7 @@ import { ResultSetHeader, RowDataPacket } from "mysql2";
 
 const TABLE = "Sh7_nextjs_blogs";
 
-type Ctx = { params: { id: string } };
+type Ctx = { params: Promise<{ id: string }> };
 
 // GET /api/admin/blogs/:id -> ek blog (edit form ke liye)
 export async function GET(_req: Request, { params }: Ctx) {
@@ -16,12 +16,14 @@ export async function GET(_req: Request, { params }: Ctx) {
   if (denied) return denied;
 
   try {
+    const id = Number((await params).id);
+
     const [rows] = await pool.query<RowDataPacket[]>(
       `SELECT ID, post_title, post_name,
               DATE_FORMAT(post_date, '%Y-%m-%d %H:%i:%s') AS post_date,
               post_content, description, keyphrases, images
        FROM ${TABLE} WHERE ID = ? LIMIT 1`,
-      [Number(params.id)]
+      [id]
     );
     if (rows.length === 0) {
       return NextResponse.json({ error: "Blog not found" }, { status: 404 });
@@ -30,9 +32,9 @@ export async function GET(_req: Request, { params }: Ctx) {
     blog.keyphrases = safeJsonParse(blog.keyphrases);
     blog.images = safeJsonParse(blog.images);
     return NextResponse.json(blog);
-  } catch (error: any) {
+  } catch (error) {
     console.error("Admin blog GET error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
 }
 
@@ -42,7 +44,7 @@ export async function PUT(req: Request, { params }: Ctx) {
   if (denied) return denied;
 
   try {
-    const id = Number(params.id);
+    const id = Number((await params).id);
     const body = await req.json().catch(() => ({}));
     const parsed = parseBlogBody(body);
     if (parsed.error) {
@@ -90,9 +92,9 @@ export async function PUT(req: Request, { params }: Ctx) {
     revalidateBlog(old[0].post_name);
     revalidateBlog(b.post_name);
     return NextResponse.json({ ok: true });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Admin blog PUT error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
 }
 
@@ -102,7 +104,7 @@ export async function DELETE(_req: Request, { params }: Ctx) {
   if (denied) return denied;
 
   try {
-    const id = Number(params.id);
+    const id = Number((await params).id);
 
     const [old] = await pool.query<RowDataPacket[]>(
       `SELECT post_name FROM ${TABLE} WHERE ID = ? LIMIT 1`,
@@ -116,8 +118,8 @@ export async function DELETE(_req: Request, { params }: Ctx) {
 
     revalidateBlog(old[0].post_name);
     return NextResponse.json({ ok: true });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Admin blog DELETE error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
 }

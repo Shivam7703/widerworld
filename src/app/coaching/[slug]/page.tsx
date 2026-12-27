@@ -6,13 +6,12 @@ import { bann } from "@/assets";
 import Banner from "@/components/global/banner";
 import Servicedetails from "@/components/services/servicedetail";
 import { Metadata } from "next";
-import Script from "next/script";
 import { createSlug } from "@/utils/slug";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 // SSG for better SEO performance & indexing speed
@@ -24,7 +23,8 @@ export async function generateStaticParams() {
 
 // Dynamic Metadata Generation
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const decodedSlug = createSlug(decodeURIComponent(params.slug));
+  const { slug } = await params;
+  const decodedSlug = createSlug(decodeURIComponent(slug));
   const singleCoaching = coachingdata.find(
     (coaching: any) => createSlug(coaching.title) === decodedSlug
   );
@@ -64,7 +64,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function CoachingPage({ params }: PageProps) {
-  const decodedSlug = createSlug(decodeURIComponent(params.slug));
+  const { slug } = await params;
+  const decodedSlug = createSlug(decodeURIComponent(slug));
   const singleCoaching = coachingdata.find(
     (coaching: any) => createSlug(coaching.title) === decodedSlug
   );
@@ -76,21 +77,22 @@ export default async function CoachingPage({ params }: PageProps) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Course",
-    "name": singleCoaching.title,
-    "description": singleCoaching.metadesc,
-    "provider": {
+    name: singleCoaching.title,
+    description: singleCoaching.metadesc,
+    provider: {
       "@type": "Organization",
-      "name": "Wider World Immigration",
-      "url": "https://www.widerworld.in/",
+      name: "Wider World Immigration",
+      url: "https://www.widerworld.in/",
     },
   };
 
   return (
     <main>
-      <Script
-        id={`schema-coaching-${decodedSlug}`}
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <Banner
         img={bann}
