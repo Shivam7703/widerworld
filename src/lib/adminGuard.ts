@@ -8,7 +8,7 @@ import { COOKIE_NAME, safeEqual, sessionToken } from "@/lib/auth";
 // Login nahi hai to 401 response return karta hai, warna null.
 export async function requireAdmin() {
   const secret = process.env.ADMIN_SECRET_KEY;
-  const cookie = cookies().get(COOKIE_NAME)?.value;
+  const cookie = (await cookies()).get(COOKIE_NAME)?.value;
   const ok = !!secret && !!cookie && safeEqual(cookie, await sessionToken(secret));
   if (!ok) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

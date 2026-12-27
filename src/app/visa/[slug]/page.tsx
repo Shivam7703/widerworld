@@ -9,13 +9,14 @@ import { createSlug } from "@/utils/slug";
 import { Metadata } from "next";
 
 interface Pageprops {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 // Dynamic Metadata Generation for SEO
-export async function generateMetadata({ params }: Pageprops): Promise<Metadata> {
+export async function generateMetadata(props: Pageprops): Promise<Metadata> {
+  const params = await props.params;
   const decodedSlug = createSlug(decodeURIComponent(params.slug));
   const singlevisa = visaData.find(
     (visa: any) => createSlug(visa.title) === decodedSlug
@@ -54,7 +55,8 @@ export async function generateMetadata({ params }: Pageprops): Promise<Metadata>
   };
 }
 
-export default function Visapage({ params }: Pageprops) {
+export default async function Visapage(props: Pageprops) {
+  const params = await props.params;
   const decodedSlug = createSlug(decodeURIComponent(params.slug));
   const singlevisa = visaData.find(
     (visa: any) => createSlug(visa.title) === decodedSlug
